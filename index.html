@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tetris</title>
+    <meta name="description" content="Tetris-style falling-block puzzle in vanilla JS. SRS rotation, 7-bag randomizer, ghost piece, level-up gravity, NES-style scoring. No build step." />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Tetris</h1>
+      <p class="subtitle">
+        SRS rotation, 7-bag randomizer, ghost piece, level-up gravity. Vanilla JS canvas, ~600 lines, pure game logic separated from the renderer.
+      </p>
+    </header>
+
+    <main>
+      <div class="game">
+        <div class="playfield-wrap">
+          <canvas id="playfield" width="300" height="600"></canvas>
+          <div class="overlay" id="overlay" hidden>
+            <div class="overlay-content">
+              <div class="overlay-title" id="overlayTitle">Game Over</div>
+              <div class="overlay-sub" id="overlaySub">Score: 0</div>
+              <button id="overlayBtn">New game</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="sidebar">
+          <div class="panel">
+            <div class="label">Score</div>
+            <div class="value" id="score">0</div>
+          </div>
+          <div class="panel">
+            <div class="label">Best</div>
+            <div class="value" id="best">0</div>
+          </div>
+          <div class="panel">
+            <div class="label">Lines</div>
+            <div class="value" id="lines">0</div>
+          </div>
+          <div class="panel">
+            <div class="label">Level</div>
+            <div class="value" id="level">0</div>
+          </div>
+          <div class="panel next-panel">
+            <div class="label">Next</div>
+            <canvas id="nextPreview" width="120" height="90"></canvas>
+          </div>
+          <button id="newGameBtn" class="action">New game</button>
+        </aside>
+      </div>
+
+      <section class="controls">
+        <h2>Controls</h2>
+        <ul>
+          <li><kbd>←</kbd> <kbd>→</kbd> / <kbd>A</kbd> <kbd>D</kbd> — move</li>
+          <li><kbd>↓</kbd> / <kbd>S</kbd> — soft drop</li>
+          <li><kbd>↑</kbd> / <kbd>W</kbd> / <kbd>X</kbd> — rotate CW</li>
+          <li><kbd>Z</kbd> — rotate CCW</li>
+          <li><kbd>Space</kbd> — hard drop</li>
+          <li><kbd>P</kbd> — pause</li>
+        </ul>
+      </section>
+
+      <footer>
+        <p>
+          Pure board logic in <code>board.js</code> + tetromino + SRS data in <code>pieces.js</code> (<strong>23 tests</strong>, <code>node --test</code>).
+          Canvas renderer in <code>render.js</code>. Input + game loop glue in <code>app.js</code>.
+          No build step, no dependencies.
+        </p>
+      </footer>
+    </main>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

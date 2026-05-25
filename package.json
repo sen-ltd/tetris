@@ -1,0 +1,12 @@
+{
+  "name": "tetris",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Tetris-style falling-block puzzle. SRS rotation, 7-bag randomizer, soft + hard drop, level-up gravity, ghost piece. Vanilla JS canvas, no build step, pure game logic separated from rendering.",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "serve": "python3 -m http.server 8080"
+  },
+  "license": "MIT"
+}
