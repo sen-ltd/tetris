@@ -60,3 +60,11 @@ app.js      ← UI グルー（入力 DAS、ゲームループ、HUD）
 ## ライセンス
 
 MIT. See [LICENSE](./LICENSE).
+
+<!-- sen-publish:links -->
+## Links
+
+- 🌐 Demo: https://sen.ltd/portfolio/tetris/
+- 📝 記事: https://qiita.com/sen-ltd/items/5906dadfcc24e5efe280
+- 📝 dev.to: https://dev.to/sendotltd/tetris-in-vanilla-js-srs-rotation-7-bag-randomizer-and-why-you-should-separate-game-logic-from-4d25
+<!-- /sen-publish:links -->
